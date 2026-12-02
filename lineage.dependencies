@@ -1,8 +1,10 @@
 [
     {
-        "remote": "galaxym12development",
-        "repository": "android_device_samsung_m12-common",
-        "target_path": "device/samsung/m12-common",
-        "branch": "lineage-21"
+        "repository": "android_device_samsung_a12s",
+        "target_path": "device/samsung/a12s"
+    },
+    {
+        "repository": "android_device_samsung_a12s-common",
+        "target_path": "device/samsung/a12s-common"
     }
 ]

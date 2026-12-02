@@ -1,12 +1,23 @@
 #
-# SPDX-FileCopyrightText: The LineageOS Project
-# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2020-2026 The LineageOS Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_m12.mk
+    $(LOCAL_DIR)/infinity_m12s.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_m12-eng \
-    lineage_m12-user \
-    lineage_m12-userdebug
+    infinity_m12s-user \
+    infinity_m12s-userdebug \
+    infinity_m12s-eng
