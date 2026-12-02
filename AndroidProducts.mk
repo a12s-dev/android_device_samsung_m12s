@@ -5,7 +5,7 @@
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
 #
-#      http://www.apache.org/licenses/LICENSE-2.0
+# http://www.apache.org/licenses/LICENSE-2.0
 #
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
@@ -15,9 +15,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/infinity_m12s.mk
+    $(LOCAL_DIR)/lineage_m12s.mk
 
 COMMON_LUNCH_CHOICES := \
-    infinity_m12s-user \
-    infinity_m12s-userdebug \
-    infinity_m12s-eng
+    lineage_m12s-cp2a-user \
+    lineage_m12s-cp2a-userdebug \
+    lineage_m12s-cp2a-eng
