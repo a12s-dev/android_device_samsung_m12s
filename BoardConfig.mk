@@ -13,6 +13,7 @@ DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
 
 ## Assert
 TARGET_OTA_ASSERT_DEVICE := m12,m12s
+TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)/releasetools
 
 ## Display
 TARGET_SCREEN_DENSITY := 300
