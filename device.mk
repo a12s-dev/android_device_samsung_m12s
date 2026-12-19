@@ -21,6 +21,10 @@ PRODUCT_COPY_FILES += \
 # KeyMint software service (hardware TEE keymaster 4.0 is disabled on Exynos 850 LOS 24)
 PRODUCT_PACKAGES += android.hardware.security.keymint-service
 
+# Inherit from the m12-common vendor blobs (must precede the a12s-common
+# inherit so m12-specific PRODUCT_COPY_FILES entries win over the generic ones)
+$(call inherit-product, vendor/samsung/m12-common/m12-common-vendor.mk)
+
 # Inherit from the common Exynos 850 LOS 24.0 tree
 $(call inherit-product, device/samsung/a12s-common/common.mk)
 
