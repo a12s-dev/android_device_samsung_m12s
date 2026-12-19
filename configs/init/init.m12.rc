@@ -1,0 +1,53 @@
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+
+on boot
+    # Fingerprint device permissions and biometrics data directory
+    chmod 0660 /dev/goodix_fp
+    chown system system /dev/goodix_fp
+    chown system radio /sys/class/fingerprint/fingerprint/position
+    chown system radio /sys/class/fingerprint/fingerprint/cbgecnt
+    chown system radio /sys/class/fingerprint/fingerprint/intcnt
+    chown system radio /sys/class/fingerprint/fingerprint/resetcnt
+    chown system radio /sys/class/fingerprint/fingerprint/wuhbtest
+    chown system radio /sys/class/fingerprint/fingerprint/rb
+    mkdir /data/vendor/biometrics 0770 system system
+
+    # Rear4 (macro) camera sysfs permissions
+    chown system radio /sys/class/camera/rear/rear4_camfw
+    chown system radio /sys/class/camera/rear/rear4_camfw_full
+    chown system radio /sys/class/camera/rear/rear4_checkfw_user
+    chown system radio /sys/class/camera/rear/rear4_checkfw_factory
+    chown system system /sys/class/camera/rear/rear4_hwparam
+    chown cameraserver cameraserver /sys/class/camera/rear/rear4_sensorid_exif
+    chown cameraserver cameraserver /sys/class/camera/rear/rear4_sensorid
+    chown system radio /sys/class/camera/rear/rear4_moduleid
+
+    # Fast Mali-G52 DVFS ramp and keep GPU awake between animation frames
+    write /sys/devices/platform/11500000.mali/highspeed_clock 754000
+    write /sys/devices/platform/11500000.mali/highspeed_load 65
+    write /sys/devices/platform/11500000.mali/highspeed_delay 0
+    write /sys/devices/platform/11500000.mali/polling_speed 16
+    write /sys/kernel/gpu/gpu_poweroff_delay 100
+
+    # Stock G2D contention blocking
+    write /sys/module/g2d_task/parameters/block_on_contension 1
+
+    # Kernel touch IRQ booster
+    write /sys/class/input_booster/enable_event 1
+    write /sys/class/input_booster/touch/head "130 1456000 1456000 1352000 0 1 1"
+    write /sys/class/input_booster/touch/tail "300 1157000 1157000 1014000 0 1 1"
+
+on property:sys.boot_completed=1
+    write /dev/cpuset/background/cpus 0-2
+    write /proc/sys/vm/min_free_order_shift 4
+    write /sys/module/zram/parameters/zram_balance_ratio 40
+
+    # eMMC 5.1 I/O queue and VM tuning
+    write /sys/block/mmcblk0/queue/nr_requests 128
+    write /sys/block/mmcblk0/queue/iostats 0
+    write /sys/block/mmcblk0/queue/add_random 0
+    write /sys/block/mmcblk0/queue/read_ahead_kb 256
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/swappiness 60
